@@ -1,1 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPC and Do Not Sell reproduction</title>
+<meta name="description" content="Reproduction of the Cookiebot GPC behaviour on a Do Not Sell banner with Display banner on, compared with the Help Center article.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1d23;
+    --muted: #5b6270;
+    --line: #dfe3ea;
+    --card: #f5f7fa;
+    --accent: #1032cf;
+    --ok: #0a7a3d;
+    --bad: #b3261e;
+    --warn-bg: #fff4d6;
+    --warn-fg: #5a4300;
+    --code-bg: #0f1420;
+    --code-fg: #e6e9f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151b;
+      --fg: #e8eaee;
+      --muted: #a2a9b6;
+      --line: #2b313c;
+      --card: #1a1e26;
+      --accent: #7f9bff;
+      --ok: #5fd08a;
+      --bad: #ff8a80;
+      --warn-bg: #3a2f0d;
+      --warn-fg: #ffe29a;
+      --code-bg: #0b0e14;
+      --code-fg: #e6e9f0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151b; --fg: #e8eaee; --muted: #a2a9b6; --line: #2b313c; --card: #1a1e26;
+    --accent: #7f9bff; --ok: #5fd08a; --bad: #ff8a80; --warn-bg: #3a2f0d; --warn-fg: #ffe29a;
+    --code-bg: #0b0e14; --code-fg: #e6e9f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .lead { color: var(--muted); }
+  .notice {
+    background: var(--warn-bg); color: var(--warn-fg);
+    border-radius: 8px; padding: 12px 14px; margin: 16px 0;
+  }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  blockquote { margin: 12px 0; padding: 8px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .tablewrap { overflow-x: auto; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+  code { background: var(--card); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); color: var(--code-fg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  ol, ul { padding-left: 22px; margin: 0 0 12px; }
+  li { margin-bottom: 6px; }
+  button {
+    font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  }
+  button.secondary { background: transparent; color: var(--accent); }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--line); }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  #diag td:first-child { width: 46%; color: var(--muted); }
+  #log { margin: 0; padding-left: 18px; font-size: 0.85rem; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
 
+<h1>GPC and the Do Not Sell banner with Display banner on</h1>
+<p class="lead">A reproduction you can run yourself, with a live readout of what the banner does. Tested on 11 December 2026.</p>
+
+<div class="notice">
+  This page loads a real Cookiebot test domain group. Clicking OK on the banner records a real consent in that group's log.
+  The group is a test group and no customer data is involved. Use "Reset" below to clear the consent cookie without logging anything.
+</div>
+
+<h2>What the Help Center says</h2>
+<p>Article: <a href="https://support.cookiebot.com/hc/en-us/articles/8470146709532-Cookiebot-and-the-GPC-signal">Cookiebot and the GPC signal</a>. For the banner type "Do Not Sell (display banner: true)" it says:</p>
+<blockquote>When a GPC signal is present, the 'Do not sell [...]' checkbox will be pre-checked. This checkbox only shows when this banner type is re-opened.</blockquote>
+
+<h2>What the banner does instead</h2>
+<p>With GPC on, the banner only shows the "GPC signal is honored" message. It does not record an opt-out on arrival, and the checkbox is <strong>not</strong> pre-checked when the banner is reopened. Clicking OK records an explicit opt-in to all categories, with nothing about GPC in the request.</p>
+
+<div class="tablewrap">
+<table>
+  <thead>
+    <tr><th>Step</th><th>Article says</th><th>Observed, GPC on</th><th>Observed, GPC off</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Arrival</td>
+      <td>Not described</td>
+      <td>Banner visible, no response stored, no consent request sent. GPC message shown.</td>
+      <td>Same, without the GPC message.</td>
+    </tr>
+    <tr>
+      <td>Click OK</td>
+      <td>Not described</td>
+      <td>Explicit consent, all categories true. Request carries clp=true, cls=true, clm=true.</td>
+      <td>Same.</td>
+    </tr>
+    <tr>
+      <td>Reopen the banner</td>
+      <td>Checkbox pre-checked</td>
+      <td class="bad">Checkbox visible and <strong>unchecked</strong>.</td>
+      <td>Checkbox visible and unchecked.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Reproduce it</h2>
+<ol>
+  <li>Use a browser with GPC on. In Firefox: <code>about:config</code>, set <code>privacy.globalprivacycontrol.enabled</code> to <code>true</code>. Brave sends GPC by default. The readout below shows whether your browser sends it.</li>
+  <li>Be in a location the group treats as United States, for example California (<code>US-06</code>). The readout shows the country Cookiebot detected. If it does not start with <code>US</code>, the group may serve another banner and the test is not comparable.</li>
+  <li>Open this page. Do not click anything yet. The banner is visible and the "Consent requests" list below stays empty.</li>
+  <li>Click OK on the banner. One consent request appears in the list.</li>
+  <li>Press "Reopen banner" below. The "Do not sell" checkbox appears in the readout as visible and unchecked.</li>
+  <li>Press "Reset", turn GPC off in the browser, and repeat to compare.</li>
+</ol>
+
+<h2>Live readout</h2>
+<div class="card">
+  <table id="diag"><tbody></tbody></table>
+  <div class="btnrow">
+    <button id="btnRenew" type="button">Reopen banner</button>
+    <button id="btnReset" type="button" class="secondary">Reset</button>
+  </div>
+  <p style="margin-top:12px"><strong>Consent requests sent to the Cookiebot log</strong></p>
+  <ol id="log"></ol>
+  <p id="logEmpty" class="lead">None yet.</p>
+</div>
+<p class="lead">"Reopen banner" calls <code>Cookiebot.renew()</code>. "Reset" deletes the <code>CookieConsent</code> cookie and reloads, without sending a withdrawal to the log.</p>
+
+<h2>What the code does</h2>
+<p>The GPC code in <code>cc.js</code> (served by the Cookiebot script) never touches the checkbox with id <code>CybotCookiebotDialogBodyContentCheckboxPersonalInformation</code>. <code>navigator.globalPrivacyControl</code> appears three times in the script. Checked on the customer's group (version 2.151.0) and on the test group (version 2.152.0).</p>
+
+<p><strong>1. With the banner hidden (display banner off), GPC submits an opt-out on arrival:</strong></p>
+<pre>window.Cookiebot.handleCcpaOptinInFrontend&amp;&amp;!window.Cookiebot.isRenewal&amp;&amp;"optionaloptin"===this.responseMode&amp;&amp;!this.optionaloptinSettings.displayConsentBanner)return navigator.globalPrivacyControl?(this.createAndShowGpcToast(),void window.Cookiebot.submitCustomConsent(!1,!1,!1,!0)):void window.Cookiebot.submitCustomConsent(!0,!0,!0,!0)</pre>
+
+<p><strong>2. With the banner shown, GPC only shows the message and unchecks the three categories used by multilevel banners:</strong></p>
+<pre>!0===navigator.globalPrivacyControl&amp;&amp;(this.canShowGpcToast=!0,this.prechecked={preferences:!1,statistics:!1,marketing:!1})</pre>
+
+<p><strong>3. With the Decline only banner, the opt-out comes from the visitor's first interaction:</strong></p>
+<pre>"optout"===window.CookieConsent.responseMode&amp;&amp;!0===navigator.globalPrivacyControl?(window.CookieConsent.submitCustomConsent(!1,!1,!1,!0),window.CookieConsentDialog.hide()):window.CookieConsentDialog.submitConsent(!0,impliedReferer)</pre>
+
+<p>None of these set the "Do not sell" checkbox. In the script the checkbox is only read by the OK button handler, and only when the visitor already has an explicit consent (the reopened banner): if it is checked, OK is treated as a decline.</p>
+
+<h2>How it was tested, and the limits</h2>
+<ul>
+  <li>Group configuration read at runtime: banner type Do Not Sell (<code>optionaloptin</code>), Display banner on, Implied Consent (<code>impliedConsentOnScroll = true</code>), country <code>US-06</code>.</li>
+  <li>Automated run in Chromium with GPC simulated through <code>navigator.globalPrivacyControl = true</code>, with and without GPC, with the network requests captured.</li>
+  <li>A run in a browser with GPC switched on in its settings is the stronger proof, and this page lets you do it.</li>
+  <li>Not covered yet: reopening through the widget or the privacy trigger instead of <code>Cookiebot.renew()</code>.</li>
+  <li>A different version of the script could behave differently. The version in use appears in the page source of <code>consent.cookiebot.com/uc.js</code>.</li>
+</ul>
+
+</main>
+
+<!-- Test domain group. The domain serving this page must be added to the group in the Cookiebot Manager. -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="36c28705-a33a-47d1-bbb8-4d567b23252f" data-blockingmode="auto" type="text/javascript"></script>
+
+<script>
+(function () {
+  var tbody = document.querySelector('#diag tbody');
+  var logEl = document.getElementById('log');
+  var logEmpty = document.getElementById('logEmpty');
+  var seen = {};
+
+  function visible(el) {
+    return !!el && !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length) &&
+      getComputedStyle(el).visibility !== 'hidden';
+  }
+  function yesNo(v) { return v === true ? 'yes' : (v === false ? 'no' : 'n/a'); }
+
+  function rows() {
+    var cb = window.Cookiebot, d = window.CookieConsentDialog, c = cb && cb.consent;
+    var box = document.getElementById('CybotCookiebotDialogBodyContentCheckboxPersonalInformation');
+    var dlg = document.getElementById('CybotCookiebotDialog');
+    var gpc = navigator.globalPrivacyControl;
+    return [
+      ['GPC sent by this browser', gpc === true ? '<span class="ok">yes</span>' : '<span class="bad">no (turn it on to run the test)</span>'],
+      ['Country detected by Cookiebot', cb ? String(cb.userCountry || 'n/a') : 'script not loaded'],
+      ['Banner type', d ? String(d.responseMode || 'n/a') : 'n/a'],
+      ['Display banner', d && d.optionaloptinSettings ? yesNo(d.optionaloptinSettings.displayConsentBanner) : 'n/a'],
+      ['Implied consent on scroll', d ? yesNo(d.impliedConsentOnScroll) : 'n/a'],
+      ['Banner visible', yesNo(visible(dlg))],
+      ['Visitor has responded (hasResponse)', cb ? yesNo(cb.hasResponse) : 'n/a'],
+      ['Consent method', c && c.method ? String(c.method) : 'none'],
+      ['Preferences / statistics / marketing', c ? [c.preferences, c.statistics, c.marketing].join(' / ') : 'n/a'],
+      ['"Do not sell" checkbox exists', yesNo(!!box)],
+      ['"Do not sell" checkbox visible', yesNo(visible(box))],
+      ['"Do not sell" checkbox checked', box ? (box.checked ? '<span class="bad">yes</span>' : 'no') : 'n/a']
+    ];
+  }
+
+  function render() {
+    var html = '';
+    rows().forEach(function (r) { html += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; });
+    tbody.innerHTML = html;
+  }
+
+  function addLog(entry) {
+    var url = entry.name;
+    if (seen[url + entry.startTime]) return;
+    seen[url + entry.startTime] = true;
+    var q = {};
+    try { new URL(url).searchParams.forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+    var li = document.createElement('li');
+    li.textContent = new Date().toLocaleTimeString() + '  action=' + (q.action || '?') +
+      '  preferences=' + (q.clp || '?') + '  statistics=' + (q.cls || '?') + '  marketing=' + (q.clm || '?') +
+      '  banner=' + (q.cbt || '?') + '  country=' + (q.usercountry || '?');
+    logEl.appendChild(li);
+    logEmpty.style.display = 'none';
+  }
+
+  try {
+    var po = new PerformanceObserver(function (list) {
+      list.getEntries().forEach(function (e) { if (/logconsent\.ashx/i.test(e.name)) addLog(e); });
+    });
+    po.observe({ type: 'resource', buffered: true });
+  } catch (e) {
+    logEmpty.textContent = 'This browser cannot list the requests. Use the Network tab and filter for logconsent.';
+  }
+
+  document.getElementById('btnRenew').addEventListener('click', function () {
+    try { window.Cookiebot.renew(); } catch (e) { alert('The Cookiebot script is not loaded. Check that this domain is authorized in the group.'); }
+  });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    document.cookie = 'CookieConsent=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    location.reload();
+  });
+
+  render();
+  setInterval(render, 500);
+})();
+</script>
+</body>
+</html>
